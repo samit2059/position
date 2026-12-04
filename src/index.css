@@ -4,44 +4,44 @@
 
 @layer base {
   :root {
-    --background: 60 7% 5%;
-    --foreground: 48 30% 91%;
+    --background: 255 39% 4%;
+    --foreground: 0 0% 100%;
 
-    --card: 60 5% 9%;
-    --card-foreground: 48 30% 91%;
+    --card: 255 36% 9%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 60 5% 9%;
-    --popover-foreground: 48 30% 91%;
+    --popover: 255 36% 9%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 68 39% 72%;
-    --primary-foreground: 60 8% 9%;
+    --primary: 270 95% 75%;
+    --primary-foreground: 255 39% 6%;
 
-    --secondary: 42 25% 83%;
-    --secondary-foreground: 60 8% 9%;
+    --secondary: 252 15% 68%;
+    --secondary-foreground: 255 39% 6%;
 
-    --muted: 60 6% 15%;
-    --muted-foreground: 46 10% 65%;
+    --muted: 255 28% 15%;
+    --muted-foreground: 252 15% 68%;
 
-    --accent: 31 34% 57%;
-    --accent-foreground: 48 30% 91%;
+    --accent: 271 91% 65%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 60 100% 97%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 45 9% 22%;
-    --input: 45 9% 22%;
-    --ring: 68 39% 72%;
+    --border: 255 24% 20%;
+    --input: 255 24% 20%;
+    --ring: 270 95% 75%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 60 7% 7%;
-    --sidebar-foreground: 48 30% 91%;
-    --sidebar-primary: 68 39% 72%;
-    --sidebar-primary-foreground: 60 100% 97%;
-    --sidebar-accent: 60 6% 15%;
-    --sidebar-accent-foreground: 60 100% 97%;
-    --sidebar-border: 45 9% 22%;
-    --sidebar-ring: 68 39% 72%;
+    --sidebar-background: 255 39% 6%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 270 95% 75%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 255 28% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 255 24% 20%;
+    --sidebar-ring: 270 95% 75%;
   }
 }
 
@@ -51,11 +51,12 @@
   }
 
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    @apply bg-background text-foreground font-body antialiased overflow-x-hidden;
   }
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 }
 
@@ -66,17 +67,17 @@
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(circle at 78% 12%, rgb(174 146 101 / 0.075), transparent 35%),
-    radial-gradient(circle at 8% 88%, rgb(171 180 119 / 0.065), transparent 34%),
-    #090a08;
+    radial-gradient(circle at 78% 12%, rgb(53 0 111 / 0.22), transparent 38%),
+    radial-gradient(circle at 10% 88%, rgb(168 85 247 / 0.1), transparent 36%),
+    #090710;
 }
 
 .portfolio-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgb(231 226 204 / 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(231 226 204 / 0.018) 1px, transparent 1px);
+    linear-gradient(rgb(192 132 252 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(192 132 252 / 0.03) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
@@ -84,8 +85,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at center, transparent 0%, rgb(9 10 8 / 0.1) 48%, rgb(9 10 8 / 0.72) 100%),
-    linear-gradient(180deg, rgb(9 10 8 / 0.06), rgb(9 10 8 / 0.44));
+    radial-gradient(circle at center, transparent 0%, rgb(9 7 16 / 0.14) 48%, rgb(9 7 16 / 0.76) 100%),
+    linear-gradient(180deg, rgb(9 7 16 / 0.08), rgb(9 7 16 / 0.48));
 }
 
 .portfolio-orb {
@@ -101,7 +102,7 @@
 .portfolio-orb-1 {
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, #ad8f65, transparent 70%);
+  background: radial-gradient(circle, #35006f, transparent 70%);
   top: -200px;
   right: -200px;
 }
@@ -109,7 +110,7 @@
 .portfolio-orb-2 {
   width: 420px;
   height: 420px;
-  background: radial-gradient(circle, #aab477, transparent 70%);
+  background: radial-gradient(circle, #a855f7, transparent 70%);
   bottom: -160px;
   left: -150px;
   animation-duration: 10s;
@@ -119,7 +120,7 @@
 .portfolio-orb-3 {
   width: 260px;
   height: 260px;
-  background: radial-gradient(circle, #bd8058, transparent 70%);
+  background: radial-gradient(circle, #c084fc, transparent 70%);
   opacity: 0.12;
   top: 40%;
   left: 35%;
@@ -132,7 +133,7 @@
   top: -20%;
   height: 22%;
   opacity: 0;
-  background: linear-gradient(180deg, transparent, rgb(217 223 170 / 0.035), transparent);
+  background: linear-gradient(180deg, transparent, rgb(192 132 252 / 0.045), transparent);
   animation: reference-scanline 12s ease-in-out infinite;
 }
 
@@ -244,7 +245,7 @@
 .glow-blob-1 {
   width: 600px;
   height: 600px;
-  background: hsl(180, 100%, 25%);
+  background: #35006f;
   top: -10%;
   left: -10%;
 }
@@ -252,7 +253,7 @@
 .glow-blob-2 {
   width: 500px;
   height: 500px;
-  background: hsl(197, 71%, 73%);
+  background: #a855f7;
   bottom: -10%;
   right: -10%;
 }
@@ -260,7 +261,7 @@
 .glow-blob-3 {
   width: 400px;
   height: 400px;
-  background: hsl(180, 100%, 25%);
+  background: #c084fc;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);

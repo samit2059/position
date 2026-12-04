@@ -30,11 +30,11 @@ export default function Education() {
     ];
 
     return (
-        <div className="education-section min-h-screen py-24 bg-[#11120f] relative overflow-hidden text-[#e7e4d3]">
+        <div className="education-section min-h-screen py-24 bg-transparent relative overflow-hidden text-[#FFFFFF]">
             {/* Background Gradients: Consistent with Certificates page */}
             <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] blur-3xl pointer-events-none">
-                <div className="absolute -top-1/4 -right-1/4 w-full h-full bg-[#77583a] rounded-full" />
-                <div className="absolute -bottom-1/4 -left-1/4 w-full h-full bg-[#78834e] rounded-full" />
+                <div className="absolute -top-1/4 -right-1/4 w-full h-full bg-[#35006F] rounded-full" />
+                <div className="absolute -bottom-1/4 -left-1/4 w-full h-full bg-[#A855F7] rounded-full" />
             </div>
 
             {/* Header Section */}
@@ -56,8 +56,8 @@ export default function Education() {
                     items={educationData}
                     initialCount={3}
                     showMoreText="View Older History"
-                    dotClassName="bg-[#bd8d58] ring-4 ring-[#bd8d58]/20 shadow-[0_0_15px_rgba(168,85,247,0.5)]"
-                    titleClassName="text-white font-bold group-hover:text-[#d8ad78] transition-colors"
+                    dotClassName="bg-[#A855F7] ring-4 ring-[#A855F7]/20 shadow-[0_0_15px_rgba(168,85,247,0.5)]"
+                    titleClassName="text-white font-bold group-hover:text-[#C084FC] transition-colors"
                 />
             </div>
         </div>

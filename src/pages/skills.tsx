@@ -35,7 +35,7 @@ const SkillPill = ({ name, icon, index }: { name: string; icon: string; index: n
         viewport={{ once: true }}
         transition={{ duration: 0.4, delay: index * 0.05 }}
         whileHover={{ y: -5, scale: 1.05 }}
-        className="flex items-center gap-3 bg-[#191a15]/40 backdrop-blur-sm px-5 py-3 rounded-2xl border border-[#33342c] hover:border-[#c4ce8c]/50 hover:bg-[#191a15]/70 hover:shadow-[0_0_25px_-5px_rgba(45,212,191,0.25)] transition-all duration-300 group cursor-default shadow-xl"
+        className="flex items-center gap-3 bg-[#120E1E]/40 backdrop-blur-sm px-5 py-3 rounded-2xl border border-[#292140] hover:border-[#C084FC]/50 hover:bg-[#120E1E]/70 hover:shadow-[0_0_25px_-5px_rgba(45,212,191,0.25)] transition-all duration-300 group cursor-default shadow-xl"
     >
         <img
             src={icon}
@@ -43,7 +43,7 @@ const SkillPill = ({ name, icon, index }: { name: string; icon: string; index: n
             loading="lazy"
             className="w-6 h-6 object-contain transition-transform duration-300 group-hover:scale-110"
         />
-        <span className="text-[#d2cfbf] group-hover:text-white text-xs font-black tracking-widest uppercase transition-colors">
+        <span className="text-[#E2DFF0] group-hover:text-white text-xs font-black tracking-widest uppercase transition-colors">
             {name}
         </span>
     </motion.div>
@@ -51,10 +51,10 @@ const SkillPill = ({ name, icon, index }: { name: string; icon: string; index: n
 
 const SectionHeader = ({ label, count }: { label: string; count: number }) => (
     <div className="flex items-center gap-4 mb-10">
-        <h3 className="text-white text-sm font-black tracking-[0.4em] uppercase italic bg-[#191a15] border border-[#33342c] px-4 py-1.5 rounded-lg">
+        <h3 className="text-white text-sm font-black tracking-[0.4em] uppercase italic bg-[#120E1E] border border-[#292140] px-4 py-1.5 rounded-lg">
             {label}
         </h3>
-        <div className="h-px flex-1 bg-[#33342c]/50" />
+        <div className="h-px flex-1 bg-[#292140]/50" />
         <span className="text-neutral-600 text-xs font-bold tracking-widest">
             {String(count).padStart(2, "0")}
         </span>
@@ -63,26 +63,26 @@ const SectionHeader = ({ label, count }: { label: string; count: number }) => (
 
 const Skills = () => {
     return (
-        <main className="relative min-h-screen bg-[#11120f] overflow-hidden pt-40 pb-24">
+        <main className="relative min-h-screen bg-transparent overflow-hidden pt-24 sm:pt-32 md:pt-40 pb-20 sm:pb-24">
             {/* Background Glows: Consistent with Samit Theme */}
             <div className="absolute top-0 left-0 w-full h-full opacity-[0.04] blur-3xl pointer-events-none">
-                <div className="absolute -top-1/4 -right-1/2 w-[80%] h-[80%] bg-[#77583a] rounded-full" />
-                <div className="absolute -bottom-1/4 -left-1/2 w-[80%] h-[80%] bg-[#78834e] rounded-full" />
+                <div className="absolute -top-1/4 -right-1/2 w-[80%] h-[80%] bg-[#35006F] rounded-full" />
+                <div className="absolute -bottom-1/4 -left-1/2 w-[80%] h-[80%] bg-[#A855F7] rounded-full" />
             </div>
 
-            <div className="relative z-10 px-6 max-w-6xl mx-auto">
+            <div className="relative z-10 px-4 sm:px-6 max-w-6xl mx-auto">
                 {/* Header Section */}
-                <header className="mb-24">
+                <header className="mb-14 sm:mb-24">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
                     >
-                        <h1 className="text-6xl md:text-9xl font-black text-white leading-[0.85] tracking-tighter mb-4">
+                        <h1 className="text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-white leading-[0.9] tracking-tighter mb-4">
                             Skills & <br />
-                            <span className="text-[#c4ce8c] italic">Tools.</span>
+                            <span className="text-[#C084FC] italic">Tools.</span>
                         </h1>
-                        <div className="h-1.5 w-32 bg-gradient-to-r from-[#c4ce8c] to-[#bd8d58] rounded-full mb-8" />
+                        <div className="h-1.5 w-32 bg-gradient-to-r from-[#C084FC] to-[#A855F7] rounded-full mb-8" />
                         <p className="text-neutral-500 max-w-xl font-medium text-lg leading-relaxed">
                             A specialized stack for building scalable web applications with a focus on high-performance architecture and polished user experiences.
                         </p>

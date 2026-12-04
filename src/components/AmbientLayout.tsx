@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { type ReactNode } from "react";
+import { AmbientStars } from "@/components/ui/AmbientStars";
 
 interface AmbientLayoutProps {
   children: ReactNode;
@@ -18,7 +19,7 @@ const AmbientLayout = ({ children }: AmbientLayoutProps) => {
   const blob3Y = useTransform(scrollYProgress, [0, 1], ["-50%", "-70%"]);
 
   return (
-    <div ref={containerRef} className="relative min-h-screen overflow-hidden bg-[#090a08]">
+    <div ref={containerRef} className="relative min-h-screen overflow-hidden bg-[#090710]">
       <div className="portfolio-background" aria-hidden="true">
         <div className="portfolio-grid" />
         <div className="portfolio-vignette" />
@@ -36,6 +37,9 @@ const AmbientLayout = ({ children }: AmbientLayoutProps) => {
         />
         <div className="portfolio-scanline" />
       </div>
+
+      {/* Subtle global starfield */}
+      <AmbientStars />
 
       {/* Noise overlay */}
       <div className="noise-overlay" />

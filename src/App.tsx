@@ -9,6 +9,7 @@ import AmbientLayout from "@/components/AmbientLayout";
 import CustomCursor from "@/components/CustomCursor";
 import PageLoader from "@/components/ui/PageLoader";
 import Footer from "@/components/ui/footer";
+import { FloatingTerminal } from "@/components/FloatingTerminal";
 
 // Lazy-loaded pages for optimized performance
 const Home = lazy(() => import("@/pages/Home"));
@@ -51,6 +52,7 @@ const App = () => (
             </Routes>
           </Suspense>
           <Footer />
+          <FloatingTerminal />
         </AmbientLayout>
       </BrowserRouter>
     </TooltipProvider>

@@ -1,71 +1,73 @@
-// "use client";
-
-// import React from "react";
-// import HeroGeometric from "@/components/ui/shape-landing-hero";
-// import SkillsSection from "@/components/SkillsSection";
-// import { motion } from "framer-motion";
-
-// const Home: React.FC = () => {
-//     return (
-//         <main className="bg-[#11120f] min-h-screen relative overflow-hidden">
-//             {/* Signature Glow Background for Home */}
-//             <div className="absolute top-0 left-0 w-full h-full opacity-[0.05] blur-3xl pointer-events-none">
-//                 <div className="absolute -top-[10%] -right-[10%] w-[60%] h-[60%] bg-[#77583a] rounded-full" />
-//                 <div className="absolute top-[40%] -left-[10%] w-[50%] h-[50%] bg-[#78834e] rounded-full" />
-//             </div>
-
-//             {/* Hero Section */}
-//             <div className="relative z-20">
-//                 <HeroGeometric
-//                     badge="Full-Stack Developer"
-//                     title1="Samit"
-//                     title2="Shrestha"
-//                 />
-//             </div>
-
-//             {/* Skills & Radial Orbital Timeline Section */}
-//             <div className="relative z-10 -mt-12 md:-mt-24 lg:-mt-32">
-//                 <SkillsSection />
-//             </div>
-
-//             {/* Extra breathing room at bottom */}
-//             <div className="pb-32" />
-//         </main>
-//     );
-// };
-
-// export default Home;"use client";
+"use client";
 
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { PrismaHero } from "@/components/ui/prisma-hero";
 import CoreSkillsSection from "@/components/core";
-import { motion } from "framer-motion";
+import { TerminalConsole } from "@/components/TerminalConsole";
 
 const Home: React.FC = () => {
-    return (
-        <main className="min-h-screen relative overflow-hidden">
-            {/* Main Content */}
-            <div className="relative z-20">
-                <PrismaHero />
+  const prefersReducedMotion = useReducedMotion();
 
-                {/* <motion.div
-                    className="relative z-10 py-12 md:py-16"
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ duration: 0.8 }}
-                    viewport={{ once: true }}
-                >
-                    <div className="max-w-7xl mx-auto px-6">
-                        <div className="h-px bg-gradient-to-r from-transparent via-[#c4ce8c]/30 to-transparent" />
-                    </div>
-                </motion.div> */}
+  return (
+    <main className="min-h-screen relative overflow-hidden">
+      <div className="relative z-20">
+        <PrismaHero />
 
-                <div className="relative z-10">
-                    <CoreSkillsSection />
-                </div>
-            </div>
-        </main>
-    );
+        <div className="relative z-10">
+          <CoreSkillsSection />
+        </div>
+
+        {/* Inline Interactive Galaxy Terminal Section */}
+        <section
+          aria-label="Interactive developer terminal"
+          className="relative z-10 py-14 sm:py-16 md:py-24 px-4 sm:px-6"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          >
+            <div className="h-[24rem] w-[42rem] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(53,0,111,0.38),rgba(168,85,247,0.12)_50%,transparent_72%)] blur-3xl" />
+          </div>
+
+          <div className="relative mx-auto max-w-4xl">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.65 }}
+              className="mb-8 text-center"
+            >
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C084FC]">
+                Interactive CLI
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white mb-3">
+                Explore via{" "}
+                <span className="bg-gradient-to-r from-[#C084FC] to-[#A855F7] bg-clip-text text-transparent">
+                  Terminal
+                </span>
+              </h2>
+              <p className="mx-auto max-w-lg text-sm sm:text-base text-[#A5A1B8]">
+                Type commands like <code className="text-[#C084FC]">about</code>,{" "}
+                <code className="text-[#C084FC]">projects</code>, or{" "}
+                <code className="text-[#C084FC]">skills</code> to explore my
+                portfolio directly.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+            >
+              <TerminalConsole className="h-[380px] sm:h-[420px] w-full" />
+            </motion.div>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
 };
 
 export default Home;
