@@ -1,181 +1,85 @@
-"use client";
-
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import MagneticButton from "./MagneticButton";
-import {
-  Home,
-  Briefcase,
-  Cpu,
-  Award,
-  GraduationCap,
-  User,
-  Mail,
-  Menu,
-  X,
-  ExternalLink
-} from "lucide-react";
+import { ArrowUpRight, Award, Briefcase, Cpu, GraduationCap, Home, Mail, Menu, UserRound, X } from "lucide-react";
 
 const navItems = [
-  { label: "Home", path: "/", icon: <Home size={18} /> },
-  { label: "About", path: "/about", icon: <User size={18} /> },
-  { label: "Contact", path: "/contact", icon: <Mail size={18} /> },
-  { label: "Skills", path: "/skills", icon: <Cpu size={18} /> },
-  { label: "Work", path: "/work", icon: <Briefcase size={18} /> },
-  { label: "Education", path: "/education", icon: <GraduationCap size={18} /> },
-  { label: "Certificates", path: "/certificate", icon: <Award size={18} /> },
+  { label: "Home", path: "/", icon: Home },
+  { label: "About", path: "/about", icon: UserRound },
+  { label: "Work", path: "/work", icon: Briefcase },
+  { label: "Skills", path: "/skills", icon: Cpu },
+  { label: "Education", path: "/education", icon: GraduationCap },
+  { label: "Certificates", path: "/certificate", icon: Award },
+  { label: "Contact", path: "/contact", icon: Mail },
 ];
 
 const Navbar = () => {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    setMobileOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
-    if (mobileOpen) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${scrolled || mobileOpen
-          ? "bg-neutral-950 border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.8)] py-1"
-          : "bg-neutral-950/20 backdrop-blur-md border-b border-white/5 py-1"
-        }`}
-    >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-
-        {/* Logo */}
-        <Link to="/" className="group flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-teal-400 flex items-center justify-center font-black text-black text-lg">
-            S
-          </div>
-          <span className="font-display text-xl font-black tracking-tighter text-white group-hover:text-teal-400 transition-colors">
-            SAMIT
-          </span>
+    <header className="fixed inset-x-0 top-0 z-[100] px-3 pt-3 sm:px-5 sm:pt-4">
+      <nav className="mx-auto flex h-[3.65rem] max-w-[1440px] items-center justify-between rounded-full border border-[#e7e2cc]/10 bg-[#10110f]/85 px-3 shadow-[0_12px_40px_rgba(0,0,0,.3)] backdrop-blur-xl sm:px-5 lg:px-6">
+        <Link to="/" aria-label="Samit Shrestha home" className="group flex shrink-0 items-center gap-2.5">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#d9dfaa] font-display text-sm font-black text-[#171812] transition-transform group-hover:rotate-12">S</span>
+          <span className="font-display text-sm font-bold tracking-[.12em] text-[#f1eedf] sm:text-base">SAMIT<span className="text-[#d9dfaa]">.</span></span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <ul className="hidden lg:flex items-center gap-1">
-          {navItems.map((item) => {
-            const isActive = location.pathname === item.path;
+        <ul className="hidden items-center gap-0.5 rounded-full bg-black/30 p-1 lg:flex">
+          {navItems.map(({ label, path }) => {
+            const active = location.pathname === path;
             return (
-              <li key={item.path}>
-                <Link
-                  to={item.path}
-                  className={`relative px-4 py-2 rounded-full font-display text-[11px] font-bold tracking-widest uppercase transition-all duration-300 flex items-center gap-2 ${isActive ? "text-teal-400" : "text-neutral-400 hover:text-white hover:bg-white/5"
-                    }`}
-                >
-                  {item.label}
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeNavTab"
-                      className="absolute inset-0 bg-teal-400/5 border border-teal-400/20 rounded-full -z-10"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                    />
-                  )}
+              <li key={path}>
+                <Link to={path} aria-current={active ? "page" : undefined} className={`relative block rounded-full px-3 py-2 text-[11px] font-medium tracking-[.06em] transition-colors xl:px-3.5 xl:text-xs ${active ? "text-[#f1eedf]" : "text-[#c8c6b7]/65 hover:text-[#f1eedf]"}`}>
+                  {active && <motion.span layoutId="shared-nav-active" className="absolute inset-0 -z-0 rounded-full border border-[#d9dfaa]/20 bg-[#d9dfaa]/[.08]" transition={{ type: "spring", bounce: 0.18, duration: 0.55 }} />}
+                  <span className="relative z-10">{label}</span>
                 </Link>
               </li>
             );
           })}
         </ul>
 
-        <div className="hidden md:flex items-center gap-4">
-          <MagneticButton strength={0.1} as="div">
-            <Link
-              to="/contact"
-              className="px-6 py-2.5 rounded-full bg-teal-400 text-black text-[11px] font-black tracking-[0.15em] hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(94,234,212,0.3)]"
-            >
-              HIRE ME
-            </Link>
-          </MagneticButton>
-        </div>
+        <Link to="/contact" className="hidden shrink-0 items-center gap-2 rounded-full bg-[#e7e4d3] py-2 pl-4 pr-2 text-[10px] font-semibold tracking-[.12em] text-[#171812] transition-transform hover:scale-[1.03] md:flex">
+          LET’S TALK <span className="grid h-7 w-7 place-items-center rounded-full bg-[#171812] text-[#e7e4d3]"><ArrowUpRight size={14} /></span>
+        </Link>
 
-        {/* Mobile Toggle Button */}
-        <button
-          className="lg:hidden relative z-[110] p-2 -mr-2 text-teal-400"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X size={28} /> : <Menu size={28} />}
+        <button type="button" className="grid h-10 w-10 place-items-center rounded-full text-[#e7e4d3] transition-colors hover:bg-white/10 lg:hidden" onClick={() => setMobileOpen((open) => !open)} aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileOpen}>
+          {mobileOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
+      </nav>
 
-        {/* Fullscreen Mobile Menu Overlay */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="fixed inset-0 z-[105] bg-black flex flex-col p-8 md:p-12 lg:hidden overflow-y-auto"
-            >
-              {/* Mobile Branding */}
-              <div className="flex items-center gap-3 mb-12 pt-4">
-                <div className="w-10 h-10 rounded-xl bg-teal-400 flex items-center justify-center font-black text-black text-xl">
-                  S
-                </div>
-                <span className="text-2xl font-black text-white italic tracking-tighter">NAVIGATION</span>
-              </div>
-
-              {/* Mobile Nav Links */}
-              <ul className="flex flex-col gap-1 pb-10">
-                {navItems.map((item, i) => {
-                  const isActive = location.pathname === item.path;
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }} className="fixed inset-0 z-[-1] flex flex-col bg-[#11120f] px-6 pb-8 pt-24 lg:hidden">
+            <div className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center">
+              <p className="mb-5 text-[10px] font-medium uppercase tracking-[.24em] text-[#d9dfaa]/70">Navigate</p>
+              <ul className="divide-y divide-white/10 border-y border-white/10">
+                {navItems.map(({ label, path, icon: Icon }, index) => {
+                  const active = location.pathname === path;
                   return (
-                    <motion.li
-                      key={item.path}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.1 + i * 0.05 }}
-                    >
-                      <Link
-                        to={item.path}
-                        onClick={() => setMobileOpen(false)}
-                        className={`group flex items-center justify-between py-4 border-b border-neutral-800 transition-all ${isActive ? "text-teal-400 px-4" : "text-neutral-300"
-                          }`}
-                      >
-                        <div className="flex items-center gap-6">
-                          <span className={`transition-all duration-300 ${isActive ? "scale-110 text-teal-400" : "text-neutral-500 group-hover:text-white"}`}>
-                            {item.icon}
-                          </span>
-                          <span className="text-3xl md:text-5xl font-black tracking-tighter uppercase italic">
-                            {item.label}
-                          </span>
-                        </div>
-                        {isActive && <ExternalLink size={20} className="text-teal-400 shadow-[0_0_10px_rgba(45,212,191,0.5)]" />}
+                    <motion.li key={path} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.035 }}>
+                      <Link to={path} onClick={() => setMobileOpen(false)} aria-current={active ? "page" : undefined} className={`flex items-center justify-between py-4 ${active ? "text-[#d9dfaa]" : "text-[#f1eedf]"}`}>
+                        <span className="flex items-center gap-4"><Icon size={18} className="opacity-65" /><span className="text-2xl font-medium tracking-tight">{label}</span></span>
+                        <ArrowUpRight size={18} className="opacity-45" />
                       </Link>
                     </motion.li>
                   );
                 })}
               </ul>
-
-              {/* Mobile CTA */}
-              <motion.div
-                className="mt-6 mb-8"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 }}
-              >
-                <Link
-                  to="/contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full flex items-center justify-center py-6 rounded-2xl bg-teal-400 text-black font-black text-xl tracking-widest shadow-xl shadow-teal-400/20"
-                >
-                  HIRE ME
-                </Link>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
+              <p className="mt-7 text-sm text-[#c8c6b7]/65">Based in Nepal · Open to thoughtful collaborations</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

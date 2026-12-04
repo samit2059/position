@@ -7,14 +7,14 @@ const socialLinks = [
     { name: "LINKEDIN", href: "https://www.linkedin.com/in/samit-shrestha-539a0126a/" },
     { name: "GITHUB", href: "https://github.com/samit2059" },
     // { name: "TWITTER", href: "https://twitter.com/SamitShrestha1" },
-    { name: "EMAIL", href: "mailto:[EMAIL_ADDRESS]" },
+    { name: "EMAIL", href: "mailto:shresthasamit40@gmail.com" },
 ];
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="w-full bg-[#030303] border-t border-white/[0.05] py-12 px-6">
+        <footer className="w-full bg-[#090a08] border-t border-[#e7e2cc]/[0.08] py-12 px-6">
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
 
                 {/* Left Side: Copyright & Credits */}
@@ -43,7 +43,7 @@ const Footer = () => {
                             href={link.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white/60 hover:text-white text-[10px] sm:text-xs font-bold tracking-[0.2em] transition-all duration-300 hover:tracking-[0.25em]"
+                            className="text-[#c8c6b7]/60 hover:text-[#d9dfaa] text-[10px] sm:text-xs font-bold tracking-[0.2em] transition-all duration-300 hover:tracking-[0.25em]"
                         >
                             {link.name}
                         </a>

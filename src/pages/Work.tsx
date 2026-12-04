@@ -9,7 +9,7 @@ const projects = [
     image: "/travelApp.jpeg.png",
     span: "md:col-span-2 md:row-span-2",
     link: "https://travel.kritishsainju.com.np/",
-    color: "from-blue-500/20"
+    color: "from-[#78834e]/20"
   },
   {
     title: "Vibe Couture",
@@ -18,7 +18,7 @@ const projects = [
     image: "/vibeCouture.jpeg.png",
     span: "md:col-span-1 md:row-span-1",
     link: "https://vibecouture.web.app/",
-    color: "from-purple-500/20"
+    color: "from-[#bd8d58]/20"
   },
   {
     title: "I-Space Store",
@@ -27,7 +27,7 @@ const projects = [
     span: "md:col-span-1 md:row-span-1",
     image: "/E-commerce.jpeg.png",
     link: "https://github.com/samit2059/iNoteBook",
-    color: "from-teal-500/20"
+    color: "from-[#aab477]/20"
   },
   {
     title: "Hult Prize Hub",
@@ -54,24 +54,24 @@ const projects = [
     span: "md:col-span-1 md:row-span-1",
     image: "/portfolio.jpeg.png",
     link: "/",
-    color: "from-cyan-500/20"
+    color: "from-[#aab477]/20"
   },
 ];
 
 const Work = () => {
   return (
-    <main className="min-h-screen pt-32 pb-32 px-6 bg-neutral-950 relative overflow-hidden text-neutral-200 selection:bg-purple-500/30">
+    <main className="min-h-screen pt-32 pb-32 px-6 bg-[#11120f] relative overflow-hidden text-[#e7e4d3] selection:bg-[#bd8d58]/30">
 
       {/* Dynamic Background */}
       <div className="absolute top-0 left-0 w-full h-full opacity-[0.05] blur-3xl pointer-events-none">
-        <div className="absolute top-[20%] right-[10%] w-[50%] h-[50%] bg-purple-600 rounded-full" />
-        <div className="absolute bottom-[20%] left-[10%] w-[50%] h-[50%] bg-teal-600 rounded-full" />
+        <div className="absolute top-[20%] right-[10%] w-[50%] h-[50%] bg-[#77583a] rounded-full" />
+        <div className="absolute bottom-[20%] left-[10%] w-[50%] h-[50%] bg-[#78834e] rounded-full" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
 
         {/* Header Content */}
-        <header className="mb-24 flex flex-col md:flex-row md:items-end justify-between border-b border-neutral-900 pb-16 gap-8">
+        <header className="mb-24 flex flex-col md:flex-row md:items-end justify-between border-b border-[#272820] pb-16 gap-8">
           <div>
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -80,11 +80,11 @@ const Work = () => {
             >
               <h1 className="text-6xl md:text-9xl font-black text-white tracking-tighter leading-[0.85] italic uppercase mb-6">
                 Selected <br />
-                <span className="text-purple-500 underline decoration-purple-500/30">Works.</span>
+                <span className="text-[#bd8d58] underline decoration-[#bd8d58]/30">Works.</span>
               </h1>
               <div className="flex items-center gap-4 text-neutral-500 font-bold tracking-[0.2em] uppercase text-xs">
                 <span>Showcase</span>
-                <div className="w-12 h-px bg-neutral-800" />
+                <div className="w-12 h-px bg-[#33342c]" />
                 <span>2023 - 2025</span>
               </div>
             </motion.div>
@@ -105,7 +105,7 @@ const Work = () => {
           {projects.map((project, i) => (
             <motion.div
               key={project.title}
-              className={`group relative overflow-hidden rounded-[2.5rem] bg-neutral-900 border border-neutral-800 flex flex-col transition-all duration-700 hover:border-white/20 active:scale-[0.98] ${project.span}`}
+              className={`group relative overflow-hidden rounded-[2.5rem] bg-[#191a15] border border-[#33342c] flex flex-col transition-all duration-700 hover:border-white/20 active:scale-[0.98] ${project.span}`}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-100px" }}
@@ -121,7 +121,7 @@ const Work = () => {
                 />
 
                 {/* Thematic Hover Gradient */}
-                <div className={`absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent transition-all duration-500 group-hover:bg-neutral-950/20`} />
+                <div className={`absolute inset-0 bg-gradient-to-t from-[#11120f] via-[#11120f]/40 to-transparent transition-all duration-500 group-hover:bg-[#11120f]/20`} />
                 <div className={`absolute inset-0 bg-gradient-to-br ${project.color} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
               </div>
 
@@ -143,7 +143,7 @@ const Work = () => {
               {/* Bottom Content Area */}
               <div className="relative z-20 p-8 mt-auto transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-1 h-6 bg-purple-500 rounded-full scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom duration-500" />
+                  <div className="w-1 h-6 bg-[#bd8d58] rounded-full scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom duration-500" />
                   <h3 className="text-2xl md:text-3xl font-black text-white italic tracking-tighter uppercase">
                     {project.title}
                   </h3>
@@ -159,7 +159,7 @@ const Work = () => {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-black tracking-widest text-white uppercase border-b border-white pb-1 flex items-center gap-2 hover:text-purple-400 hover:border-purple-400 transition-all"
+                    className="text-xs font-black tracking-widest text-white uppercase border-b border-white pb-1 flex items-center gap-2 hover:text-[#d8ad78] hover:border-[#d8ad78] transition-all"
                   >
                     View Project <ExternalLink size={12} />
                   </a>
@@ -176,8 +176,8 @@ const Work = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          <div className="inline-block p-1 rounded-full bg-neutral-900 border border-neutral-800">
-            <div className="px-8 py-4 rounded-full bg-neutral-950 text-neutral-500 text-sm font-bold tracking-widest uppercase italic">
+          <div className="inline-block p-1 rounded-full bg-[#191a15] border border-[#33342c]">
+            <div className="px-8 py-4 rounded-full bg-[#11120f] text-neutral-500 text-sm font-bold tracking-widest uppercase italic">
               More projects coming soon
             </div>
           </div>

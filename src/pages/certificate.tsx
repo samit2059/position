@@ -158,11 +158,11 @@ const Certificates = () => {
     const isPDF = (url: string) => url.toLowerCase().endsWith('.pdf');
 
     return (
-        <div className="certificates-section min-h-screen p-6 md:p-20 bg-neutral-950 relative overflow-hidden text-neutral-200">
+        <div className="certificates-section min-h-screen p-6 md:p-20 bg-[#11120f] relative overflow-hidden text-[#e7e4d3]">
             {/* BG Gradient */}
             <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] blur-3xl pointer-events-none">
-                <div className="absolute -top-1/4 -right-1/4 w-full h-full bg-purple-600 rounded-full" />
-                <div className="absolute -bottom-1/4 -left-1/4 w-full h-full bg-blue-600 rounded-full" />
+                <div className="absolute -top-1/4 -right-1/4 w-full h-full bg-[#77583a] rounded-full" />
+                <div className="absolute -bottom-1/4 -left-1/4 w-full h-full bg-[#78834e] rounded-full" />
             </div>
 
             <motion.div
@@ -188,18 +188,18 @@ const Certificates = () => {
                     <motion.div
                         key={index}
                         variants={cardVariants}
-                        className="group bg-neutral-900/40 border border-neutral-800 rounded-2xl overflow-hidden hover:border-purple-500/30 transition-all duration-300 flex flex-col h-full"
+                        className="group bg-[#191a15]/40 border border-[#33342c] rounded-2xl overflow-hidden hover:border-[#bd8d58]/30 transition-all duration-300 flex flex-col h-full"
                     >
                         <div className="p-6 flex flex-col flex-1">
                             <div className="flex-1">
                                 <div className="flex items-start justify-between gap-3 mb-3">
-                                    <h3 className="font-semibold text-lg text-white group-hover:text-purple-400 transition-colors leading-snug">{cert.title}</h3>
-                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded border border-neutral-700 bg-neutral-800 text-neutral-400 shrink-0 tracking-wider uppercase">
+                                    <h3 className="font-semibold text-lg text-white group-hover:text-[#d8ad78] transition-colors leading-snug">{cert.title}</h3>
+                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded border border-neutral-700 bg-[#33342c] text-neutral-400 shrink-0 tracking-wider uppercase">
                                         {cert.issuerLogo}
                                     </span>
                                 </div>
                                 <p className="text-neutral-500 text-sm mb-4 line-clamp-3">{cert.description}</p>
-                                <div className="flex items-center gap-2 text-xs text-neutral-300 mb-6 font-medium">
+                                <div className="flex items-center gap-2 text-xs text-[#d2cfbf] mb-6 font-medium">
                                     <Calendar size={12} />
                                     <span>{cert.date}</span>
                                 </div>
@@ -207,10 +207,10 @@ const Certificates = () => {
 
                             <button
                                 onClick={() => setSelectedIndex(index)}
-                                className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-neutral-800 hover:bg-neutral-700 text-white rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer"
+                                className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#33342c] hover:bg-neutral-700 text-white rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer"
                             >
                                 <span>View Credential</span>
-                                <Eye size={16} className="text-purple-400" />
+                                <Eye size={16} className="text-[#d8ad78]" />
                             </button>
                         </div>
                     </motion.div>
@@ -244,14 +244,14 @@ const Certificates = () => {
                                     <a
                                         href={selectedCert.link}
                                         download
-                                        className="p-3 rounded-full bg-neutral-800 hover:bg-neutral-700 transition-colors"
+                                        className="p-3 rounded-full bg-[#33342c] hover:bg-neutral-700 transition-colors"
                                         title="Download"
                                     >
                                         <Download size={20} />
                                     </a>
                                     <button
                                         onClick={closeViewer}
-                                        className="p-3 rounded-full bg-purple-600 hover:bg-purple-500 transition-colors cursor-pointer"
+                                        className="p-3 rounded-full bg-[#77583a] hover:bg-[#bd8d58] transition-colors cursor-pointer"
                                     >
                                         <X size={20} />
                                     </button>
@@ -259,7 +259,7 @@ const Certificates = () => {
                             </div>
 
                             {/* Main Content Area */}
-                            <div className="relative flex-1 min-h-0 bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden group shadow-2xl">
+                            <div className="relative flex-1 min-h-0 bg-[#191a15] border border-[#33342c] rounded-2xl overflow-hidden group shadow-2xl">
                                 {isPDF(selectedCert.link) ? (
                                     <iframe
                                         src={`${selectedCert.link}#toolbar=0`}

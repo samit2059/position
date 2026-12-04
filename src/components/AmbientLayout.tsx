@@ -18,7 +18,7 @@ const AmbientLayout = ({ children }: AmbientLayoutProps) => {
   const blob3Y = useTransform(scrollYProgress, [0, 1], ["-50%", "-70%"]);
 
   return (
-    <div ref={containerRef} className="relative min-h-screen overflow-hidden bg-[#050508]">
+    <div ref={containerRef} className="relative min-h-screen overflow-hidden bg-[#090a08]">
       <div className="portfolio-background" aria-hidden="true">
         <div className="portfolio-grid" />
         <div className="portfolio-vignette" />

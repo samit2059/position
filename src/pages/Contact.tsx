@@ -33,13 +33,13 @@ const Contact = () => {
 
   const contactDetails = [
     {
-      icon: <Mail className="w-5 h-5 text-purple-400" />,
+      icon: <Mail className="w-5 h-5 text-[#d8ad78]" />,
       label: "Email",
       value: "shresthasamit40@gmail.com",
       link: "mailto:shresthasamit40@gmail.com"
     },
     {
-      icon: <MapPin className="w-5 h-5 text-blue-400" />,
+      icon: <MapPin className="w-5 h-5 text-[#c4ce8c]" />,
       label: "Location",
       value: "Bhaktapur, Nepal",
       link: "https://maps.app.goo.gl/5Y8q6e6q6e6q6e6q6"
@@ -48,15 +48,15 @@ const Contact = () => {
 
   const socialLinks = [
     { icon: <Github size={20} />, label: "GitHub", link: "https://github.com/samit2059", color: "hover:text-white" },
-    { icon: <Linkedin size={20} />, label: "LinkedIn", link: "https://www.linkedin.com/in/samit-shrestha-539a0126a/", color: "hover:text-blue-400" },
+    { icon: <Linkedin size={20} />, label: "LinkedIn", link: "https://www.linkedin.com/in/samit-shrestha-539a0126a/", color: "hover:text-[#c4ce8c]" },
     { icon: <Facebook size={20} />, label: "Facebook", link: "https://www.facebook.com/samit.shrestha.735/", color: "hover:text-sky-400" }
   ];
 
   return (
-    <main className="min-h-screen pt-32 pb-20 px-6 bg-neutral-950 relative overflow-hidden text-neutral-200">
+    <main className="min-h-screen pt-32 pb-20 px-6 bg-[#11120f] relative overflow-hidden text-[#e7e4d3]">
       <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] blur-3xl pointer-events-none">
-        <div className="absolute -top-1/4 -right-1/4 w-full h-full bg-purple-600 rounded-full" />
-        <div className="absolute -bottom-1/4 -left-1/4 w-full h-full bg-blue-600 rounded-full" />
+        <div className="absolute -top-1/4 -right-1/4 w-full h-full bg-[#77583a] rounded-full" />
+        <div className="absolute -bottom-1/4 -left-1/4 w-full h-full bg-[#78834e] rounded-full" />
       </div>
 
       <div className="max-w-6xl mx-auto relative z-10">
@@ -69,7 +69,7 @@ const Contact = () => {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-5xl md:text-7xl font-black text-white mb-6 tracking-tight">
-              Let's <span className="text-purple-500">talk.</span>
+              Let's <span className="text-[#bd8d58]">talk.</span>
             </h1>
             <p className="text-neutral-400 text-lg mb-12 max-w-md font-medium">
               Have a dedicated project in mind or just want to say hi? I'm always open to new opportunities and creative collaborations.
@@ -85,12 +85,12 @@ const Contact = () => {
                   transition={{ delay: 0.2 + i * 0.1 }}
                   className="flex items-center gap-5 group"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center group-hover:border-purple-500/50 group-hover:bg-neutral-800 transition-all duration-300 shadow-xl">
+                  <div className="w-12 h-12 rounded-2xl bg-[#191a15] border border-[#33342c] flex items-center justify-center group-hover:border-[#bd8d58]/50 group-hover:bg-[#272820] transition-all duration-300 shadow-xl">
                     {detail.icon}
                   </div>
                   <div>
                     <p className="text-xs font-bold text-neutral-500 uppercase tracking-widest mb-0.5">{detail.label}</p>
-                    <p className="text-white font-semibold group-hover:text-purple-400 transition-colors">{detail.value}</p>
+                    <p className="text-white font-semibold group-hover:text-[#d8ad78] transition-colors">{detail.value}</p>
                   </div>
                 </motion.a>
               ))}
@@ -106,7 +106,7 @@ const Contact = () => {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.5 + i * 0.1 }}
-                  className={`w-12 h-12 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 ${social.color} hover:border-neutral-600 transition-all duration-300 hover:shadow-lg hover:shadow-white/5`}
+                  className={`w-12 h-12 rounded-full bg-[#191a15] border border-[#33342c] flex items-center justify-center text-neutral-400 ${social.color} hover:border-neutral-600 transition-all duration-300 hover:shadow-lg hover:shadow-white/5`}
                 >
                   {social.icon}
                 </motion.a>
@@ -119,7 +119,7 @@ const Contact = () => {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="bg-neutral-900/40 border border-neutral-800 backdrop-blur-sm rounded-3xl p-8 md:p-10 shadow-2xl relative"
+            className="bg-[#191a15]/40 border border-[#33342c] backdrop-blur-sm rounded-3xl p-8 md:p-10 shadow-2xl relative"
           >
             <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -132,7 +132,7 @@ const Contact = () => {
                     id="user_name"
                     name="user_name"
                     required
-                    className="w-full px-5 py-4 rounded-xl bg-neutral-950/50 border border-neutral-800 text-white placeholder:text-neutral-700 focus:outline-none focus:border-purple-500/50 transition-all"
+                    className="w-full px-5 py-4 rounded-xl bg-[#11120f]/50 border border-[#33342c] text-white placeholder:text-neutral-700 focus:outline-none focus:border-[#bd8d58]/50 transition-all"
                     placeholder="John Doe"
                   />
                 </div>
@@ -145,7 +145,7 @@ const Contact = () => {
                     id="user_email"
                     name="user_email"
                     required
-                    className="w-full px-5 py-4 rounded-xl bg-neutral-950/50 border border-neutral-800 text-white placeholder:text-neutral-700 focus:outline-none focus:border-purple-500/50 transition-all"
+                    className="w-full px-5 py-4 rounded-xl bg-[#11120f]/50 border border-[#33342c] text-white placeholder:text-neutral-700 focus:outline-none focus:border-[#bd8d58]/50 transition-all"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -160,7 +160,7 @@ const Contact = () => {
                   name="message"
                   required
                   rows={5}
-                  className="w-full px-5 py-4 rounded-xl bg-neutral-950/50 border border-neutral-800 text-white placeholder:text-neutral-700 focus:outline-none focus:border-purple-500/50 transition-all resize-none"
+                  className="w-full px-5 py-4 rounded-xl bg-[#11120f]/50 border border-[#33342c] text-white placeholder:text-neutral-700 focus:outline-none focus:border-[#bd8d58]/50 transition-all resize-none"
                   placeholder="Tell me about your project or question..."
                 />
               </div>
@@ -170,7 +170,7 @@ const Contact = () => {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="w-full px-3 py-5 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm uppercase tracking-[0.2em] transition-all disabled:opacity-50 flex items-center justify-center gap-3 shadow-xl shadow-purple-600/20"
+                    className="w-full px-3 py-5 rounded-2xl bg-[#77583a] hover:bg-[#bd8d58] text-white font-bold text-sm uppercase tracking-[0.2em] transition-all disabled:opacity-50 flex items-center justify-center gap-3 shadow-xl shadow-[#77583a]/20"
                   >
                     {sending ? (
                       "Sending Message..."

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
     Brain,
     Target,
@@ -13,7 +13,7 @@ import {
     Database,
     type LucideIcon
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useAnimationFrame, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
 import { Link } from "react-router-dom";
 interface Skill {
     id: number;
@@ -39,7 +39,7 @@ const skills: Skill[] = [
         description: "Building responsive, component-driven web applications with modern React patterns.",
         category: "Frontend",
         icon: Monitor,
-        color: "from-blue-500 to-cyan-500",
+        color: "from-[#78834e] to-[#aab477]",
         angle: 0,
         orbitRadius: 120,
         // energy: 90,
@@ -69,7 +69,7 @@ const skills: Skill[] = [
         description: "Designing secure cloud databases and implementing real-time data solutions.",
         category: "Database",
         icon: Database,
-        color: "from-purple-500 to-pink-500",
+        color: "from-[#bd8d58] to-[#d8ad78]",
         angle: 180,
         orbitRadius: 120,
         // energy: 80,
@@ -97,16 +97,15 @@ const skills: Skill[] = [
 
 interface OrbitingSkillProps {
     skill: Skill;
-    rotation: number;
+    rotation: MotionValue<number>;
     isSelected: boolean;
     onSelect: (id: number) => void;
 }
 
 function OrbitingSkill({ skill, rotation, isSelected, onSelect }: OrbitingSkillProps) {
     const Icon = skill.icon;
-    const angle = (skill.angle + rotation) * (Math.PI / 180);
-    const x = Math.cos(angle) * skill.orbitRadius;
-    const y = Math.sin(angle) * skill.orbitRadius;
+    const x = useTransform(rotation, (value) => Math.cos((skill.angle + value) * (Math.PI / 180)) * skill.orbitRadius);
+    const y = useTransform(rotation, (value) => Math.sin((skill.angle + value) * (Math.PI / 180)) * skill.orbitRadius);
 
     return (
         <motion.div
@@ -153,23 +152,24 @@ function OrbitingSkill({ skill, rotation, isSelected, onSelect }: OrbitingSkillP
 
 export default function CoreSkillsSection() {
     const [selectedSkillId, setSelectedSkillId] = useState<number>(4);
-    const [rotation, setRotation] = useState(0);
+    const rotation = useMotionValue(0);
+    const prefersReducedMotion = useReducedMotion();
 
-    // Auto-rotate the orbit
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setRotation((prev) => (prev + 0.5) % 360);
-        }, 50);
-        return () => clearInterval(interval);
-    }, []);
+    useAnimationFrame((_, delta) => {
+        if (!prefersReducedMotion) rotation.set((rotation.get() + delta * 0.01) % 360);
+    });
 
     const selectedSkill = skills.find((s) => s.id === selectedSkillId);
 
     return (
         <section className="relative py-20 md:py-32 overflow-hidden">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                <div className="absolute inset-x-0 top-0 h-[28rem] bg-gradient-to-b from-[#aab477]/[0.09] via-[#a17d58]/[0.045] to-transparent" />
+                <div className="absolute -top-32 right-[8%] h-[26rem] w-[34rem] rounded-full bg-[#a17d58]/[0.06] blur-[130px]" />
+            </div>
             <div className="absolute inset-0 opacity-[0.02] blur-3xl pointer-events-none">
                 <motion.div
-                    className="absolute top-1/2 right-0 w-[400px] h-[400px] bg-purple-600 rounded-full"
+                    className="absolute top-1/2 right-0 w-[400px] h-[400px] bg-[#77583a] rounded-full"
                     animate={{
                         x: [0, 50, 0],
                         y: [0, -30, 0],
@@ -192,9 +192,9 @@ export default function CoreSkillsSection() {
                     viewport={{ once: true }}
                 >
                     <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-4 tracking-tighter">
-                        Core <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-cyan-400">Competencies</span>
+                        Core <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#d8ad78] to-[#c4ce8c]">Competencies</span>
                     </h2>
-                    <div className="h-1 w-16 bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full mb-4" />
+                    <div className="h-1 w-16 bg-gradient-to-r from-[#d8ad78] to-[#c4ce8c] rounded-full mb-4" />
                     <p className="text-white/50 max-w-md font-light text-base leading-relaxed">
                         A blend of technical expertise and strategic thinking that drives innovative solutions.
                     </p>
@@ -211,7 +211,7 @@ export default function CoreSkillsSection() {
                         viewport={{ once: true }}
                     >
                         <div className="relative">
-                            <div className="absolute -left-20 top-1/2 w-40 h-40 bg-gradient-to-r from-purple-600/[0.1] to-cyan-600/[0.1] rounded-full blur-3xl transform -translate-y-1/2" />
+                            <div className="absolute -left-20 top-1/2 w-40 h-40 bg-gradient-to-r from-[#77583a]/[0.1] to-[#78834e]/[0.1] rounded-full blur-3xl transform -translate-y-1/2" />
 
                             {/* Content Card */}
                             <motion.div
@@ -263,7 +263,7 @@ export default function CoreSkillsSection() {
 
                                 {/* Status Badge */}
                                 <div className="flex items-center gap-2 p-4 rounded-lg bg-white/[0.05] border border-white/[0.1]">
-                                    <Zap className="h-4 w-4 text-yellow-400" />
+                                    <Zap className="h-4 w-4 text-[#c4ce8c]" />
                                     <span className="text-sm text-white/70">
                                         Status: <span className="font-semibold text-white capitalize">{selectedSkill?.status}</span>
                                     </span>
@@ -315,28 +315,28 @@ export default function CoreSkillsSection() {
                                 <circle cx="150" cy="150" r="60" fill="none" stroke="url(#ringGradient3)" strokeWidth="1" opacity="0.15" />
                                 <defs>
                                     <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stopColor="rgb(168, 85, 247)" stopOpacity="0.5" />
-                                        <stop offset="100%" stopColor="rgb(34, 211, 238)" stopOpacity="0.5" />
+                                        <stop offset="0%" stopColor="rgb(189, 141, 88)" stopOpacity="0.5" />
+                                        <stop offset="100%" stopColor="rgb(196, 206, 140)" stopOpacity="0.5" />
                                     </linearGradient>
                                     <linearGradient id="ringGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stopColor="rgb(168, 85, 247)" stopOpacity="0.3" />
-                                        <stop offset="100%" stopColor="rgb(34, 211, 238)" stopOpacity="0.3" />
+                                        <stop offset="0%" stopColor="rgb(189, 141, 88)" stopOpacity="0.3" />
+                                        <stop offset="100%" stopColor="rgb(196, 206, 140)" stopOpacity="0.3" />
                                     </linearGradient>
                                     <linearGradient id="ringGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stopColor="rgb(168, 85, 247)" stopOpacity="0.2" />
-                                        <stop offset="100%" stopColor="rgb(34, 211, 238)" stopOpacity="0.2" />
+                                        <stop offset="0%" stopColor="rgb(189, 141, 88)" stopOpacity="0.2" />
+                                        <stop offset="100%" stopColor="rgb(196, 206, 140)" stopOpacity="0.2" />
                                     </linearGradient>
                                 </defs>
                             </svg>
 
                             <motion.div
-                                className="absolute left-1/2 top-1/2 w-16 h-16 -ml-8 -mt-8 rounded-full bg-gradient-to-br from-purple-500/30 to-cyan-500/30 border border-white/[0.2] backdrop-blur-md"
+                                className="absolute left-1/2 top-1/2 w-16 h-16 -ml-8 -mt-8 rounded-full bg-gradient-to-br from-[#bd8d58]/30 to-[#aab477]/30 border border-white/[0.2] backdrop-blur-md"
                                 animate={{
                                     scale: [1, 1.1, 1],
                                     boxShadow: [
-                                        "0 0 20px rgba(168, 85, 247, 0.3)",
-                                        "0 0 40px rgba(168, 85, 247, 0.5)",
-                                        "0 0 20px rgba(168, 85, 247, 0.3)",
+                                        "0 0 20px rgba(189, 141, 88, 0.2)",
+                                        "0 0 40px rgba(189, 141, 88, 0.35)",
+                                        "0 0 20px rgba(189, 141, 88, 0.2)",
                                     ]
                                 }}
                                 transition={{
@@ -346,7 +346,7 @@ export default function CoreSkillsSection() {
                                 }}
                             >
                                 <div className="w-full h-full flex items-center justify-center">
-                                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 to-cyan-400" />
+                                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#d8ad78] to-[#c4ce8c]" />
                                 </div>
                             </motion.div>
 
@@ -408,7 +408,7 @@ export default function CoreSkillsSection() {
                     </p>
                     <Link
                         to="/work"
-                        className="inline-flex items-center gap-2 px-6 md:px-8 py-3 md:py-4 rounded-lg bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-semibold hover:shadow-lg hover:shadow-purple-500/20 transition-all duration-300 hover:scale-105"
+                        className="inline-flex items-center gap-2 px-6 md:px-8 py-3 md:py-4 rounded-lg bg-gradient-to-r from-[#bd8d58] to-[#aab477] text-[#171812] font-semibold hover:shadow-lg hover:shadow-[#bd8d58]/20 transition-all duration-300 hover:scale-105"
                     >
                         View My Projects
                         <ArrowRight className="h-4 w-4" />
