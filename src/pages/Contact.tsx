@@ -41,8 +41,7 @@ const Contact = () => {
     {
       icon: <MapPin className="w-5 h-5 text-[#C084FC]" />,
       label: "Location",
-      value: "Bhaktapur, Nepal",
-      link: "https://maps.app.goo.gl/5Y8q6e6q6e6q6e6q6"
+      value: "Bhaktapur, Nepal"
     }
   ];
 
@@ -76,24 +75,42 @@ const Contact = () => {
             </p>
 
             <div className="space-y-8 mb-12">
-              {contactDetails.map((detail, i) => (
-                <motion.a
-                  key={detail.label}
-                  href={detail.link}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 + i * 0.1 }}
-                  className="flex items-center gap-5 group"
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-[#120E1E] border border-[#292140] flex items-center justify-center group-hover:border-[#A855F7]/50 group-hover:bg-[#1E1830] transition-all duration-300 shadow-xl">
-                    {detail.icon}
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-neutral-500 uppercase tracking-widest mb-0.5">{detail.label}</p>
-                    <p className="text-white font-semibold group-hover:text-[#C084FC] transition-colors">{detail.value}</p>
-                  </div>
-                </motion.a>
-              ))}
+              {contactDetails.map((detail, i) => {
+                const content = (
+                  <>
+                    <div className="w-12 h-12 rounded-2xl bg-[#120E1E] border border-[#292140] flex items-center justify-center group-hover:border-[#A855F7]/50 group-hover:bg-[#1E1830] transition-all duration-300 shadow-xl">
+                      {detail.icon}
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-neutral-500 uppercase tracking-widest mb-0.5">{detail.label}</p>
+                      <p className="text-white font-semibold group-hover:text-[#C084FC] transition-colors">{detail.value}</p>
+                    </div>
+                  </>
+                );
+
+                return detail.link ? (
+                  <motion.a
+                    key={detail.label}
+                    href={detail.link}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 + i * 0.1 }}
+                    className="flex items-center gap-5 group"
+                  >
+                    {content}
+                  </motion.a>
+                ) : (
+                  <motion.div
+                    key={detail.label}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 + i * 0.1 }}
+                    className="flex items-center gap-5 group"
+                  >
+                    {content}
+                  </motion.div>
+                );
+              })}
             </div>
 
             <div className="flex gap-4">

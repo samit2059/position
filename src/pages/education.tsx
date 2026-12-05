@@ -9,14 +9,14 @@ export default function Education() {
         {
             date: "2082-12-10",
             title: "Samriddhi College (Present )",
-            description: "Focused on Computer science and Information Technology",
+            description: "Focused on Computer science and Information Technology (Bsc.CSIT)",
             href: "#",
             icon: <BookOpen className="h-3 w-3" />,
         },
         {
             date: "2080-02-01",
             title: "Khwopa Secondary School",
-            description: "Completed with honors in Mathematics and Physics.(GPA: 3.59)",
+            description: "Completed +2 with honors in Mathematics and Physics (GPA: 3.59).",
             href: "#",
             icon: <School className="h-3 w-3" />,
         },
@@ -24,6 +24,7 @@ export default function Education() {
             date: "2078-01-05",
             title: "Jaycees Secondary School",
             description: "Obtained excellence results in various subjects (GPA : 3.50)",
+            // description: "Completed secondary education with excellence results (GPA: 3.50).",
             href: "#",
             icon: <Award className="h-3 w-3" />,
         },
@@ -38,7 +39,7 @@ export default function Education() {
             </div>
 
             {/* Header Section */}
-            <motion.div 
+            <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

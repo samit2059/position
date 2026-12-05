@@ -100,8 +100,9 @@ function renderCommandOutput(rawCommand: string): ReactNode {
             {portfolioData.about.name} — {portfolioData.about.role}
           </p>
           <p>{portfolioData.about.summary}</p>
-          <p className="text-[#A5A1B8]/80">
-            Based in {portfolioData.about.location}.
+          <p className="text-[#C084FC]/90">
+            {portfolioData.about.opportunityPreference} ·{" "}
+            {portfolioData.about.location}
           </p>
         </div>
       );
@@ -125,39 +126,48 @@ function renderCommandOutput(rawCommand: string): ReactNode {
     case "projects":
       return (
         <div className="space-y-3 text-xs">
-          {portfolioData.projects.map((project) => (
-            <div
-              key={project.title}
-              className="border-l border-[#C084FC]/35 pl-2.5"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-white">
-                  {project.title}
-                </span>
-                {project.isInternal ? (
-                  <Link
-                    to={project.link}
-                    className="inline-flex items-center gap-1 text-[11px] text-[#C084FC] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C084FC]"
-                  >
-                    Visit
-                  </Link>
-                ) : (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] text-[#C084FC] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C084FC]"
-                  >
-                    Open <ExternalLink className="h-3 w-3" />
-                  </a>
-                )}
+          {portfolioData.projects.map((project) => {
+            const url = project.liveUrl ?? project.githubUrl;
+            return (
+              <div
+                key={project.id}
+                className="border-l border-[#C084FC]/35 pl-2.5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-white">
+                      {project.title}
+                    </span>
+                    <span className="text-[10px] text-[#A5A1B8]">
+                      ({project.collaborationLabel})
+                    </span>
+                  </div>
+                  {url &&
+                    (project.isInternal ? (
+                      <Link
+                        to={url}
+                        className="inline-flex items-center gap-1 text-[11px] text-[#C084FC] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C084FC]"
+                      >
+                        Visit
+                      </Link>
+                    ) : (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] text-[#C084FC] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C084FC]"
+                      >
+                        Open <ExternalLink className="h-3 w-3" />
+                      </a>
+                    ))}
+                </div>
+                <p className="mt-0.5 text-[#A5A1B8]">{project.description}</p>
+                <p className="mt-0.5 text-[11px] text-[#A855F7]">
+                  {project.technologies.join(" · ")}
+                </p>
               </div>
-              <p className="mt-0.5 text-[#A5A1B8]">{project.description}</p>
-              <p className="mt-0.5 text-[11px] text-[#A855F7]">
-                {project.tags.join(" · ")}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       );
 

@@ -2,9 +2,9 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { Terminal } from "lucide-react";
 import { PrismaHero } from "@/components/ui/prisma-hero";
 import CoreSkillsSection from "@/components/core";
-import { TerminalConsole } from "@/components/TerminalConsole";
 
 const Home: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -18,52 +18,39 @@ const Home: React.FC = () => {
           <CoreSkillsSection />
         </div>
 
-        {/* Inline Interactive Galaxy Terminal Section */}
+        {/* Compact Terminal Callout */}
         <section
-          aria-label="Interactive developer terminal"
-          className="relative z-10 py-14 sm:py-16 md:py-24 px-4 sm:px-6"
+          aria-label="Floating developer terminal guide"
+          className="relative z-10 py-14 sm:py-16 px-4 sm:px-6"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mx-auto flex max-w-3xl flex-col items-start justify-between gap-5 rounded-2xl border border-white/10 bg-[#120E1E]/80 p-6 backdrop-blur-xl sm:flex-row sm:items-center sm:p-7"
           >
-            <div className="h-[24rem] w-[42rem] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(53,0,111,0.38),rgba(168,85,247,0.12)_50%,transparent_72%)] blur-3xl" />
-          </div>
-
-          <div className="relative mx-auto max-w-4xl">
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.65 }}
-              className="mb-8 text-center"
-            >
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C084FC]">
-                Interactive CLI
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white mb-3">
-                Explore via{" "}
-                <span className="bg-gradient-to-r from-[#C084FC] to-[#A855F7] bg-clip-text text-transparent">
-                  Terminal
-                </span>
-              </h2>
-              <p className="mx-auto max-w-lg text-sm sm:text-base text-[#A5A1B8]">
-                Type commands like <code className="text-[#C084FC]">about</code>,{" "}
-                <code className="text-[#C084FC]">projects</code>, or{" "}
-                <code className="text-[#C084FC]">skills</code> to explore my
-                portfolio directly.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-            >
-              <TerminalConsole className="h-[380px] sm:h-[420px] w-full" />
-            </motion.div>
-          </div>
+            <div className="flex items-start gap-4">
+              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#C084FC]/30 bg-[#35006F]/50 text-[#C084FC]">
+                <Terminal className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C084FC]">
+                  Interactive CLI
+                </p>
+                <h2 className="mt-1 text-lg font-bold text-white sm:text-xl">
+                  Explore via the Floating Terminal
+                </h2>
+                <p className="mt-1 text-sm text-[#A5A1B8]">
+                  Click the <span className="font-mono text-white">&gt;_</span>{" "}
+                  button in the bottom-right corner on any page to run commands
+                  like <code className="text-[#C084FC]">about</code>,{" "}
+                  <code className="text-[#C084FC]">projects</code>, or{" "}
+                  <code className="text-[#C084FC]">skills</code>.
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </section>
       </div>
     </main>

@@ -91,11 +91,11 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               >
-                Passionate Web Developer & Creative Problem Solver
+                Frontend-Focused Developer with Full-Stack Capabilities
               </motion.h2>
               <div className="space-y-6 text-lg text-neutral-400 font-medium leading-relaxed">
                 <p>
-                  I'm a full-stack developer with a deep specialization in crafting highly interactive frontend experiences. My work bridges the gap between complex logic and elegant design.
+                  I'm a CSIT student based in Nepal, looking for development internships. My primary focus is building responsive, modern web interfaces with React, Next.js, and TypeScript, alongside practical experience in backend APIs, authentication, and database integration.
                 </p>
                 <div className="pt-6 grid grid-cols-2 gap-8">
                   <div>

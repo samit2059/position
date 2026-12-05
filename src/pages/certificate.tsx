@@ -48,7 +48,7 @@ const certificatesData: Certificate[] = [
         title: "CSIT Nepal - Lakshyarambha",
         issuer: "CSIT Association of Nepal",
         description: "Awarded Certificate of Appreciation for valuable contribution as a Participant/Volunteer at the Lakshyarambha 'Craft Your Career' session.",
-        date: "September, 2025",
+        date: "September 2025",
         link: "/certificates/csit-lachyarambha.jpg",
         issuerLogo: "CSIT",
     },
@@ -75,15 +75,8 @@ const certificatesData: Certificate[] = [
         date: "July 23, 2025",
         link: "/certificates/Time_Management_Certificate.pdf",
         issuerLogo: "CF",
-    },
-    {
-        title: "Communication Skills (Basic)",
-        issuer: "General Education",
-        description: "Enhanced ability to convey ideas effectively and build professional connections.",
-        date: "December 8, 2026",
-        link: "/certificates/basicCommunication.pdf",
-        issuerLogo: "CS",
     }
+    // Unpublished until verified (future-dated December 8, 2026; original file preserved at /certificates/basicCommunication.pdf)
 ];
 
 // Animation Variants

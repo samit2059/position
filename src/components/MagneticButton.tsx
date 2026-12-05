@@ -18,7 +18,7 @@ const MagneticButton = ({
   href,
   strength = 0.3,
 }: MagneticButtonProps) => {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLElement | null>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
   const handleMouse = (e: React.MouseEvent) => {
@@ -36,7 +36,9 @@ const MagneticButton = ({
 
   return (
     <Comp
-      ref={ref as any}
+      ref={(node: HTMLElement | null) => {
+        ref.current = node;
+      }}
       className={className}
       onMouseMove={handleMouse}
       onMouseLeave={reset}
